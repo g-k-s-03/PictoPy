@@ -334,7 +334,17 @@ jobs:
           name: ${{ matrix.sync-artifact }}
           path: sync-microservice/dist
 
+      - name: Extract server files (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cd backend/dist
+          Get-ChildItem *.zip | ForEach-Object { Expand-Archive -Path $_.FullName -DestinationPath . -Force }
+          Remove-Item *.zip
+          Get-ChildItem
+
       - name: Extract server files
+        if: runner.os != 'Windows'
         shell: bash
         run: |
           cd backend/dist
@@ -342,7 +352,17 @@ jobs:
           rm *.zip
           ls -l
 
+      - name: Extract sync microservice files (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cd sync-microservice/dist
+          Get-ChildItem *.zip | ForEach-Object { Expand-Archive -Path $_.FullName -DestinationPath . -Force }
+          Remove-Item *.zip
+          Get-ChildItem
+
       - name: Extract sync microservice files
+        if: runner.os != 'Windows'
         shell: bash
         run: |
           cd sync-microservice/dist
