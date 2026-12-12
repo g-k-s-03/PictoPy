@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [single-instance-test-3] - 2026-12-12
+
+### Fixed
+
+- Enforce single instance to restore tray-hidden window (test build)
+
 ## [1.3.0-beta] - 2026-10-22
 
 ### Added
